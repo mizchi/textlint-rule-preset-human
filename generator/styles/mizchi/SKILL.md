@@ -69,5 +69,5 @@ description: "Write or revise Japanese technical blog posts in mizchi's personal
 
 ## Verification Pipeline (Layer 1 + Layer 2)
 
-- **Layer 1 (deterministic textlint)**: run preset `@mizchi/textlint-rule-preset-human/ja-mizchi` to catch surface slop and structural drift. Never optimize purely for numeric targets (laundering).
+- **Layer 1 (deterministic textlint)**: run preset `@mizchi/textlint-rule-preset-human/mizchi` to catch surface slop and structural drift. Never optimize purely for numeric targets (laundering).
 - **Layer 2 (probabilistic judgment)**: evaluate drafts with `jev-judge.json` in this directory (compatible with Jev `noul`/`score` and `gemini-decision`), asking for line/quote locations rather than a collapsed single score.

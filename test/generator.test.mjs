@@ -42,8 +42,8 @@ test("buildProfile computes per-rule FP/TP and separates good vs bad samples", (
   }
 });
 
-test("reference styles (mizchi, pulp-playlog) render valid prompts, presets, Jev judges, and SKILL.md", () => {
-  for (const id of ["mizchi", "pulp-playlog"]) {
+test("reference styles (mizchi, pulp) render valid prompts, presets, Jev judges, and SKILL.md", () => {
+  for (const id of ["mizchi", "pulp"]) {
     const dir = path.resolve("generator/styles", id);
     const style = JSON.parse(fs.readFileSync(path.join(dir, "style.json"), "utf8"));
 

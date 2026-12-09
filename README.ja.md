@@ -32,7 +32,7 @@ pnpm exec textlint draft.md
 | --- | --- | --- |
 | `@mizchi/textlint-rule-preset-human` (`./ja-cleanup`) | 日本語 CI / autofix | 低偽陽性ルールのみ（進行実況、定型締め、根拠なき一人称、煽りレトリック反復、過剰否定クラスタ等） |
 | `./ja-diagnostics` | 日本語レビュー / advisory | `ja-cleanup` に加え、段落形状・文長 CV・セクション長 CV・材料密度・平坦ログ検出を含む |
-| `./pulp-playlog` (`./ja-playlog-pulp`) | 体験記・プレイ日記向け | 平坦ログ（タ止め 4 連続以上・思考不足）を厳格に弾きつつ、意図的な誇張・口語・断定ドライブを許容 |
+| `./pulp` (`./ja-pulp`) | 体験記・実験ログ・失敗談 | 平坦ログ（タ止め 4 連続以上・思考不足）を厳格に弾きつつ、意図的な誇張・口語・断定ドライブを許容 |
 | `./mizchi` (`./ja-mizchi`) | 個人ブログ文体向け | 1 文段落・セクション重心偏り・装飾なしスタイル向けに誤爆ルールを除外した構成 |
 | `./en-cleanup` | 英語 CI / autofix | 英語の表層定型・空虚表現・corporate verbs の掃除向け |
 | `./en-diagnostics` | 英語レビュー / advisory | 英語の段落形状・文長・voice 指標・材料密度を含む |
@@ -66,7 +66,7 @@ node scripts/fp-audit.mjs results/ja-slop.json
 
 リファレンスサンプルとして以下をコミット済みです：
 - `generator/styles/mizchi/` — 個人技術ブログ文体（慇懃無礼な敬語 / 常体の 2 モード、書き出し→`tl;dr`→詳細→まとめ・客観視・想定反論）
-- `generator/styles/pulp-playlog/` — 体験記・プレイ日記向け（パルプ誇張 × 過度な自信と自虐の振り子。実例: https://dcss-playlog.mizchi.workers.dev/）
+- `generator/styles/pulp/` — 体験記・実験ログ・失敗談・プレイ日記向け（パルプ誇張 × 過度な自信と自虐の振り子。実例: https://dcss-playlog.mizchi.workers.dev/）
 
 ```sh
 # 1. 手元の良いサンプル・悪いサンプルから FP/TP と推奨ルールを計測

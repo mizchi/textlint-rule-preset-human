@@ -55,7 +55,7 @@
   },
   "preset": {
     "output": "presets/ja-mizchi.js",
-    "exportPath": "@mizchi/textlint-rule-preset-human/ja-mizchi",
+    "exportPath": "@mizchi/textlint-rule-preset-human/mizchi",
     "rules": [
       "slop-template-closing",
       "slop-generalization",

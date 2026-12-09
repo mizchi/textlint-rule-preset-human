@@ -25,10 +25,10 @@
   "exports": {
     ".": "./presets/ja-cleanup.js",
     "./mizchi": "./mizchi.js",
-    "./pulp-playlog": "./pulp-playlog.js",
+    "./pulp": "./pulp.js",
     "./ja-cleanup": "./ja-cleanup.js",
     "./ja-diagnostics": "./ja-diagnostics.js",
-    "./ja-playlog-pulp": "./ja-playlog-pulp.js",
+    "./ja-pulp": "./ja-pulp.js",
     "./ja-mizchi": "./ja-mizchi.js",
     "./en-cleanup": "./en-cleanup.js",
     "./en-diagnostics": "./en-diagnostics.js",
@@ -54,7 +54,7 @@
     "secrets": "secretlint \"**/*\"",
     "hooks": "git config --local core.hooksPath .githooks",
     "changelog": "git-cliff --tag \"v$npm_package_version\" -o CHANGELOG.md",
-    "gen:styles": "node generator/build-style.mjs generator/styles/mizchi --write-preset && node generator/build-style.mjs generator/styles/pulp-playlog --write-preset"
+    "gen:styles": "node generator/build-style.mjs generator/styles/mizchi --write-preset && node generator/build-style.mjs generator/styles/pulp --write-preset"
   },
   "dependencies": {
     "kuromojin": "^3.1.0",

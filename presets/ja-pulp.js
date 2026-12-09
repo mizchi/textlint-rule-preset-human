@@ -1,5 +1,5 @@
-// Auto-generated preset for style "pulp-playlog" (パルプ誇張 × 自信・自虐振り子（体験記・プレイ日記向け）).
-// Source: generator/styles/pulp-playlog/style.json
+// Auto-generated preset for style "pulp" (パルプ誇張 × 自信・自虐振り子（体験記・実験ログ・失敗談向け）).
+// Source: generator/styles/pulp/style.json
 import slopDocNarration from "../rules/ja/slop-doc-narration.js";
 import slopTemplateClosing from "../rules/ja/slop-template-closing.js";
 import slopGeneralization from "../rules/ja/slop-generalization.js";

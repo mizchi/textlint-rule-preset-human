@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import cleanupPreset from "../presets/ja-cleanup.js";
 import diagnosticsPreset from "../presets/ja-diagnostics.js";
-import playlogPulpPreset from "../presets/ja-playlog-pulp.js";
+import pulpPreset from "../presets/ja-pulp.js";
 import mizchiPreset from "../presets/ja-mizchi.js";
 import enCleanupPreset from "../presets/en-cleanup.js";
 import enDiagnosticsPreset from "../presets/en-diagnostics.js";
@@ -79,10 +79,10 @@ test("en-cleanup and en-diagnostics presets preserve cleanup vs diagnostics boun
   assert.ok(diagIds.includes("slop-en-rhythm:low-cv"));
 });
 
-test("ja-playlog-pulp enforces stricter flat-log (4 past runs) while allowing pulp voice", () => {
-  // 4 consecutive past-tense events: trips ja-playlog-pulp (maxPastRun=4), not default ja-diagnostics (maxPastRun=6)
+test("ja-pulp enforces stricter flat-log (4 past runs) while allowing pulp voice", () => {
+  // 4 consecutive past-tense events: trips ja-pulp (maxPastRun=4), not default ja-diagnostics (maxPastRun=6)
   const fourPast = "扉を開けた。敵が出た。矢を撃った。倒した。\n";
-  const pulpHitIds = lintWithPreset(playlogPulpPreset, fourPast, "presets/ja-playlog-pulp.js");
+  const pulpHitIds = lintWithPreset(pulpPreset, fourPast, "presets/ja-pulp.js");
   assert.ok(pulpHitIds.includes("slop-flat-log:past-run"));
   const defaultHitIds = lintWithPreset(diagnosticsPreset, fourPast, "presets/ja-diagnostics.js");
   assert.ok(!defaultHitIds.includes("slop-flat-log:past-run"));
@@ -93,7 +93,7 @@ test("ja-playlog-pulp enforces stricter flat-log (4 past runs) while allowing pu
     "圧倒的に効く一撃だった。この瞬間、俺は地下5階の支配者になった気分だ。",
     "もっとも、その1ターン後に虫の息の犬に空振りして顔面蒼白になるのだが。",
   ].join("\n\n") + "\n";
-  assert.deepEqual(lintWithPreset(playlogPulpPreset, pulpVoice, "presets/ja-playlog-pulp.js"), []);
+  assert.deepEqual(lintWithPreset(pulpPreset, pulpVoice, "presets/ja-pulp.js"), []);
 });
 
 test("ja-mizchi allows natural mizchi prose while flagging AI block paragraphs and bold-label lists", () => {
@@ -112,7 +112,7 @@ test("ja-mizchi allows natural mizchi prose while flagging AI block paragraphs a
   assert.ok(ids.includes("slop-template-closing:ikaga"));
 });
 
-test("textlint resolves subpath presets (@mizchi/preset-human/mizchi and /pulp-playlog)", () => {
+test("textlint resolves subpath presets (@mizchi/preset-human/mizchi and /pulp)", () => {
   const repo = process.cwd();
   const bin = path.join(repo, "node_modules/.bin/textlint");
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "textlint-subpath-"));
@@ -126,8 +126,8 @@ test("textlint resolves subpath presets (@mizchi/preset-human/mizchi and /pulp-p
     for (const [presetKey, expectedRule] of [
       ["@mizchi/preset-human/mizchi", "slop-template-closing"],
       ["@mizchi/textlint-rule-preset-human/mizchi", "slop-template-closing"],
-      ["@mizchi/preset-human/pulp-playlog", "slop-flat-log"],
-      ["@mizchi/textlint-rule-preset-human/pulp-playlog", "slop-flat-log"],
+      ["@mizchi/preset-human/pulp", "slop-flat-log"],
+      ["@mizchi/textlint-rule-preset-human/pulp", "slop-flat-log"],
     ]) {
       const rcPath = path.join(tmp, ".textlintrc.json");
       fs.writeFileSync(rcPath, JSON.stringify({ rules: { [presetKey]: true } }));

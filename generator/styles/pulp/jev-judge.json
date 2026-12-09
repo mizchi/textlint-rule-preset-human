@@ -1,8 +1,8 @@
 {
   "$schema_note": "Auto-generated Layer 2 judgment rubric (Jev noul/score + gemini-decision compatible). Pack all questions into one request; do not average across signals; require quote locations.",
-  "style_id": "pulp-playlog",
+  "style_id": "pulp",
   "lang": "ja",
-  "preset": "presets/ja-playlog-pulp.js",
+  "preset": "presets/ja-pulp.js",
   "sample_counts": null,
   "questions": [
     {
@@ -49,7 +49,7 @@
       "direction": "higher_is_better",
       "advisory_threshold": 2,
       "role": "broad",
-      "prompt": "体験記・プレイ日記として読み手がニヤニヤしながら最後まで読みたくなるか？ 0=作業ログ / 4=他人に勧めたい"
+      "prompt": "体験記・読み物として読み手がニヤニヤしながら最後まで読みたくなるか？ 0=作業ログ / 4=他人に勧めたい"
     }
   ],
   "decision_output_schema": {
