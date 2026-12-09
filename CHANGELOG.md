@@ -8,6 +8,7 @@ All notable changes to this project are documented here. This file is generated 
 
 - Add style generator module with mizchi and pulp-playlog reference styles
 - Generate Jev judge schema and Agent SKILL.md alongside textlint presets
+- Add subpath preset entrypoints for mizchi, pulp-playlog, and all presets
 
 ### Documentation
 

@@ -44,8 +44,8 @@ Expected output reports surface slop with line/column locations:
 
 ```text
 draft.md
-  1:1  error  Avoid progress-narration preambles ("本記事では〜解説します")  @mizchi/textlint-rule-preset-human/slop-progress-narration
-  3:1  error  Avoid template closings ("いかがでしたでしょうか")             @mizchi/textlint-rule-preset-human/slop-template-closing
+  1:1  error  [hon-de-wa] 文書の範囲宣言「本記事では」      @mizchi/human/slop-doc-narration
+  3:1  error  [ikaga] 定型の締め「いかがでしたでしょうか」  @mizchi/human/slop-template-closing
 ```
 
 For `.textlintrc.json` subpath presets (e.g. `mizchi` or `pulp`):
