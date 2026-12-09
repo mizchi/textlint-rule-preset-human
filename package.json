@@ -24,14 +24,18 @@
   "main": "./presets/ja-cleanup.js",
   "exports": {
     ".": "./presets/ja-cleanup.js",
-    "./ja-cleanup": "./presets/ja-cleanup.js",
-    "./ja-diagnostics": "./presets/ja-diagnostics.js",
-    "./ja-playlog-pulp": "./presets/ja-playlog-pulp.js",
-    "./ja-mizchi": "./presets/ja-mizchi.js",
-    "./en-cleanup": "./presets/en-cleanup.js",
-    "./en-diagnostics": "./presets/en-diagnostics.js"
+    "./mizchi": "./mizchi.js",
+    "./pulp-playlog": "./pulp-playlog.js",
+    "./ja-cleanup": "./ja-cleanup.js",
+    "./ja-diagnostics": "./ja-diagnostics.js",
+    "./ja-playlog-pulp": "./ja-playlog-pulp.js",
+    "./ja-mizchi": "./ja-mizchi.js",
+    "./en-cleanup": "./en-cleanup.js",
+    "./en-diagnostics": "./en-diagnostics.js",
+    "./presets/*": "./presets/*"
   },
   "files": [
+    "*.js",
     "generator/",
     "lib/",
     "presets/",

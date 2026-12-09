@@ -48,21 +48,24 @@ draft.md
   3:1  error  Avoid template closings ("いかがでしたでしょうか")             @mizchi/textlint-rule-preset-human/slop-template-closing
 ```
 
-For programmatic usage or choosing another preset subpath:
+For `.textlintrc.json` subpath presets (e.g. `mizchi` or `pulp-playlog`):
 
-```js
-import jaDiagnostics from "@mizchi/textlint-rule-preset-human/ja-diagnostics";
-import enCleanup from "@mizchi/textlint-rule-preset-human/en-cleanup";
+```json
+{
+  "rules": {
+    "@mizchi/preset-human/mizchi": true
+  }
+}
 ```
 
 ## Presets
 
-| Export | Target | Focus |
+| Export / Subpath | Target | Focus |
 | --- | --- | --- |
 | `@mizchi/textlint-rule-preset-human` (`./ja-cleanup`) | Japanese CI / autofix | Low-FP surface rules (progress narration, template closings, unanchored opinions, repeated clickbait rhetoric, clustered negation frames) |
 | `./ja-diagnostics` | Japanese review / advisory | `ja-cleanup` plus paragraph shape, sentence-length CV, section-length CV, material density, and flat-log checks |
-| `./ja-playlog-pulp` | Playlogs & diaries | Strict flat-log detection (4+ past-tense runs without thought) while permitting pulp hyperbole |
-| `./ja-mizchi` | Personal tech blog voice | Drops rules that false-positive on 1-sentence paragraphs and asymmetric section weights |
+| `./pulp-playlog` (`./ja-playlog-pulp`) | Playlogs & diaries | Strict flat-log detection (4+ past-tense runs without thought) while permitting pulp hyperbole |
+| `./mizchi` (`./ja-mizchi`) | Personal tech blog voice | Drops rules that false-positive on 1-sentence paragraphs and asymmetric section weights |
 | `./en-cleanup` | English CI / autofix | Surface boilerplate, empty intensifiers, and corporate verb autofixes (`utilize` → `use`) |
 | `./en-diagnostics` | English review / advisory | `en-cleanup` plus paragraph shape, sentence CV, voice metrics, and material density |
 

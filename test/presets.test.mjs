@@ -111,3 +111,39 @@ test("ja-mizchi allows natural mizchi prose while flagging AI block paragraphs a
   assert.ok(ids.includes("slop-paragraph-shape:one-sent-ratio"));
   assert.ok(ids.includes("slop-template-closing:ikaga"));
 });
+
+test("textlint resolves subpath presets (@mizchi/preset-human/mizchi and /pulp-playlog)", () => {
+  const repo = process.cwd();
+  const bin = path.join(repo, "node_modules/.bin/textlint");
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "textlint-subpath-"));
+  try {
+    const nm = path.join(tmp, "node_modules", "@mizchi");
+    fs.mkdirSync(nm, { recursive: true });
+    fs.symlinkSync(repo, path.join(nm, "textlint-rule-preset-human"));
+    const mdPath = path.join(tmp, "sample.md");
+    fs.writeFileSync(mdPath, "扉を開けた。敵が出た。矢を撃った。倒した。\n\nいかがでしたでしょうか。\n");
+
+    for (const [presetKey, expectedRule] of [
+      ["@mizchi/preset-human/mizchi", "slop-template-closing"],
+      ["@mizchi/textlint-rule-preset-human/mizchi", "slop-template-closing"],
+      ["@mizchi/preset-human/pulp-playlog", "slop-flat-log"],
+      ["@mizchi/textlint-rule-preset-human/pulp-playlog", "slop-flat-log"],
+    ]) {
+      const rcPath = path.join(tmp, ".textlintrc.json");
+      fs.writeFileSync(rcPath, JSON.stringify({ rules: { [presetKey]: true } }));
+      const r = spawnSync(
+        bin,
+        ["--rules-base-directory", path.join(tmp, "node_modules"), "-c", rcPath, "-f", "json", mdPath],
+        { cwd: tmp, encoding: "utf8" }
+      );
+      const parsed = JSON.parse(r.stdout);
+      const ruleIds = parsed[0].messages.map((m) => m.ruleId);
+      assert.ok(
+        ruleIds.some((id) => id.endsWith(`/${expectedRule}`)),
+        `expected ${expectedRule} from ${presetKey}, got: ${JSON.stringify(ruleIds)}`
+      );
+    }
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
