@@ -1,0 +1,5 @@
+{
+  "rules": {
+    "no-mix-dearu-desumasu": { "preferInHeader": "", "preferInBody": "", "preferInList": "", "strict": false }
+  }
+}

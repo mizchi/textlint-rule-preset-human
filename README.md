@@ -1,0 +1,42 @@
+# @mizchi/textlint-rule-preset-human
+
+日本語・英語の技術記事や体験記から、**避けたい文体パターン（定型的な進行実況、煽りレトリック、過剰な対比否定、均一な段落・セクション構造、思考の抜けた出来事ログ）** を検出するための textlint ルール＆プリセット集です。
+
+> **設計方針**: このパッケージは「AI 生成か人間執筆か」を断定する判定器ではありません。静的 lint で扱えるのはあくまで文体や構造の表層であり、数値目標にして書き直させると中身のない laundering を誘発します。そのため、用途に応じて **CI 向けの低偽陽性 preset (`cleanup`)** と **レビュー向けの傾向可視化 preset (`diagnostics`)** を分離しています。
+
+## Presets
+
+| Export | 用途 | 特徴 |
+| --- | --- | --- |
+| `@mizchi/textlint-rule-preset-human` (`./ja-cleanup`) | 日本語 CI / autofix | 低偽陽性ルールのみ（進行実況、定型締め、根拠なき一人称、煽りレトリック反復、過剰否定クラスタ等） |
+| `./ja-diagnostics` | 日本語レビュー / advisory | `ja-cleanup` に加え、段落形状・文長 CV・セクション長 CV・材料密度・平坦ログ検出を含む |
+| `./ja-playlog-pulp` | 体験記・プレイ日記向け | 平坦ログ（タ止め 4 連続以上・思考不足）を厳格に弾きつつ、意図的な誇張・口語・断定ドライブを許容 |
+| `./ja-mizchi` | 個人ブログ文体向け | 1 文段落・セクション重心偏り・装飾なしスタイル向けに誤爆ルールを除外した構成 |
+| `./en-cleanup` | 英語 CI / autofix | 英語の表層定型・空虚表現・corporate verbs の掃除向け |
+| `./en-diagnostics` | 英語レビュー / advisory | 英語の段落形状・文長・voice 指標・材料密度を含む |
+
+## 自分の基準でキャリブレーションする
+
+何が「良い文章」で何が「避けたい slop」かは、媒体や書き手によって異なります。このリポジトリには第三者の本文データは含めず、手元で計測・監査するためのスクリプトだけを用意しています。
+
+1. **参照コーパス（良い文章）**: 公開記事の URL などから手元で取得し、`corpus/ja/human-reference/`（`.gitignore` 済み）に置く。
+2. **避けたいサンプル（slop）**: あなたが「こういう文章は避けたい」と思うサンプルを `corpus/ja/slop-samples/`（`.gitignore` 済み）に置く。
+3. **計測と偽陽性監査**:
+
+```sh
+# 連続メトリクス込みで計測
+SLOP_METRICS=1 pnpm exec textlint -c .textlintrc.ja.json --rulesdir rules/ja -f json 'corpus/ja/**/*.md' > results/ja-slop.json
+node scripts/analyze.mjs results/ja-slop.json --lang ja --files --ci
+
+# 参照コーパスに対する偽陽性チェック
+node scripts/fp-audit.mjs results/ja-slop.json
+```
+
+詳細は [corpus/README.md](corpus/README.md) を参照してください。
+
+## Test
+
+```sh
+pnpm install
+pnpm test
+```

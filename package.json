@@ -1,0 +1,42 @@
+{
+  "name": "@mizchi/textlint-rule-preset-human",
+  "version": "0.1.0",
+  "description": "textlint rule presets for detecting prose slop, uniform structure, and flat event logs in Japanese and English technical writing.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./presets/ja-cleanup.js",
+  "exports": {
+    ".": "./presets/ja-cleanup.js",
+    "./ja-cleanup": "./presets/ja-cleanup.js",
+    "./ja-diagnostics": "./presets/ja-diagnostics.js",
+    "./ja-playlog-pulp": "./presets/ja-playlog-pulp.js",
+    "./ja-mizchi": "./presets/ja-mizchi.js",
+    "./en-cleanup": "./presets/en-cleanup.js",
+    "./en-diagnostics": "./presets/en-diagnostics.js"
+  },
+  "files": [
+    "lib/",
+    "presets/",
+    "rules/",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/ja.test.mjs test/en.test.mjs test/presets.test.mjs",
+    "test:ja": "node --test test/ja.test.mjs",
+    "test:en": "node --test test/en.test.mjs",
+    "test:presets": "node --test test/presets.test.mjs"
+  },
+  "dependencies": {
+    "kuromojin": "^3.1.0",
+    "sentence-splitter": "^5.1.0",
+    "textlint-util-to-string": "^3.3.6"
+  },
+  "peerDependencies": {
+    "textlint": ">=14.0.0"
+  },
+  "devDependencies": {
+    "secretlint": "^14.1.0",
+    "textlint": "^16.1.4",
+    "textlint-rule-no-mix-dearu-desumasu": "^6.0.4"
+  }
+}
