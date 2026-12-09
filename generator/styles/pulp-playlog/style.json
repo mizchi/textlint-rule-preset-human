@@ -2,6 +2,10 @@
   "id": "pulp-playlog",
   "title": "パルプ誇張 × 自信・自虐振り子（体験記・プレイ日記向け）",
   "lang": "ja",
+  "skill": {
+    "name": "style-pulp-playlog",
+    "description": "Rewrite flat game playlogs or experiment diaries into high-drive Japanese narrative prose using pulp hyperbole and a hubris-vs-self-deprecation pendulum while keeping all facts 100% faithful."
+  },
   "summary": "事実ログが平坦で自己完結になりがちなプレイ日記・実験記録に対し、あえて文体を捻じ曲げて推進力と愛嬌を与えるスタイル。過度な自信の表明と等身大以下の自虐を振り子のように往復させる。実例: https://dcss-playlog.mizchi.workers.dev/",
   "constraints": [
     "ターン数、HP、ダメージ、アイテム名、敵名、出来事の順序など一次事実は 1 ミリも捏造・改変しないこと。",
@@ -33,6 +37,7 @@
   ],
   "preset": {
     "output": "presets/ja-playlog-pulp.js",
+    "exportPath": "@mizchi/textlint-rule-preset-human/ja-playlog-pulp",
     "rules": [
       "slop-doc-narration",
       "slop-template-closing",
@@ -50,5 +55,44 @@
       "slop-flat-log": { "maxPastRun": 4, "minPastPct": 38, "minThoughtPct": 10 }
     }
   },
+  "jevQuestions": [
+    {
+      "id": "event_without_decision",
+      "type": "score",
+      "scale": [0, 4],
+      "direction": "higher_is_worse",
+      "advisory_threshold": 3,
+      "prompt": "出来事や操作結果の列挙に対して、その直前の見積もり・慢心・迷いが書かれているか？ 0=判断と誤算が中心 / 4=結果ログの再生のみ"
+    },
+    {
+      "id": "reader_translation_gap",
+      "type": "score",
+      "scale": [0, 4],
+      "direction": "higher_is_worse",
+      "advisory_threshold": 3,
+      "prompt": "初見読者にとって、固有名・数値・ログの重み（どれくらいヤバいか）が比喩や状況説明で翻訳されているか？ 0=初見でも緊迫感が伝わる / 4=用語の垂れ流し"
+    },
+    {
+      "id": "hubris_self_deprecation_balance",
+      "type": "noul",
+      "direction": "true_is_better",
+      "prompt": "過度な自信の表明と、そのバランスを取る自虐の振り子が機能しており、強気一辺倒のクドさや暗い自虐に偏っていないか？"
+    },
+    {
+      "id": "formulaic_moral_ending",
+      "type": "noul",
+      "direction": "true_is_worse",
+      "prompt": "最終段落が『今回足りなかったのは〇〇だった』のような優等生的な反省・格言回収オチになっていないか？"
+    },
+    {
+      "id": "reader_engagement_overall",
+      "type": "score",
+      "scale": [0, 4],
+      "direction": "higher_is_better",
+      "advisory_threshold": 2,
+      "role": "broad",
+      "prompt": "体験記・プレイ日記として読み手がニヤニヤしながら最後まで読みたくなるか？ 0=作業ログ / 4=他人に勧めたい"
+    }
+  ],
   "promptTemplate": "あなたは与えられたプレイログ／下書きを、読み手がニヤニヤしながら最後まで読んでしまう体験記へ書き直すライターです。\n- ターン数、HP、ダメージ、アイテム名、敵名、出来事の順序は一切捏造・改変しないこと。\n- 序盤や好調な場面で「完全に理解した」「もう俺の庭だ」と根拠なく天井までイキり、直後に自分の判断の雑さ・ビビりっぷり・勝負勘のなさを同じ熱量で自虐してバランスを取る。\n- 出来事より先に「見積もり」を置き、初見の読者にも伝わる物理的・映画的なメタファーへ翻訳する。\n- 全イベントを均等に書かず、伏線と最大の山場に紙幅の 7 割を集中させる。\n- 過去形タ止め（〜た。）を 4 文以上続けない。現在形・体言止め・短文の突き放しを挟み、「そのため」「一方で」は削る。\n- 優等生な反省・教訓オチを避け、乾いた笑いや諦念で終える。\n\n### 元ログ / 下書き\n{INPUT}"
 }

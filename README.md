@@ -36,7 +36,11 @@ node scripts/fp-audit.mjs results/ja-slop.json
 
 ## Style Generator (`generator/`)
 
-新しいモデルや自分の好みの文体に合わせて、**「良いサンプル (`good`)」と「避けたいサンプル (`bad`)」からプロファイル・プロンプト・preset を再生成する**モジュールを同梱しています。
+新しいモデルや自分の好みの文体に合わせて、**「良いサンプル (`good`)」と「避けたいサンプル (`bad`)」から 3 層の成果物を一括再生成する**モジュールを同梱しています。
+
+1. **Layer 1: textlint preset** (`presets/ja-*.js`) — 決定的な表層 lint
+2. **Layer 2: Jev / `gemini-decision` 判定スキーマ** (`generator/styles/<id>/jev-judge.json`) — `score` / `noul` 型の確率的判定ルーブリック
+3. **Layer 3: Agent Skill & Prompt** (`generator/styles/<id>/SKILL.md`, `PROMPT.md`) — 執筆・推敲用スキル定義（`agentskills.io` frontmatter 形式）
 
 リファレンスサンプルとして以下をコミット済みです：
 - `generator/styles/mizchi/` — 個人技術ブログ文体（慇懃無礼な敬語 / 常体の 2 モード、書き出し→`tl;dr`→詳細→まとめ・客観視・想定反論）
@@ -49,7 +53,7 @@ node generator/profile.mjs \
   --bad corpus/ja/slop-samples \
   --out generator/styles/my-style/profile.json
 
-# 2. style.json (+ profile.json) から PROMPT.md と preset JS を生成
+# 2. style.json (+ profile.json) から preset / jev-judge.json / SKILL.md / PROMPT.md を一括生成
 node generator/build-style.mjs generator/styles/my-style --write-preset
 
 # 同梱リファレンススタイルの一括再生成

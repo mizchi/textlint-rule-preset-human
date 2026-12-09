@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { buildProfile } from "../generator/profile.mjs";
-import { renderPresetModule, renderPrompt } from "../generator/build-style.mjs";
+import { renderJevJudge, renderPresetModule, renderPrompt, renderSkill } from "../generator/build-style.mjs";
 
 test("buildProfile computes per-rule FP/TP and separates good vs bad samples", () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "gen-prof-"));
@@ -42,9 +42,11 @@ test("buildProfile computes per-rule FP/TP and separates good vs bad samples", (
   }
 });
 
-test("reference styles (mizchi, pulp-playlog) render valid prompts and preset modules", () => {
+test("reference styles (mizchi, pulp-playlog) render valid prompts, presets, Jev judges, and SKILL.md", () => {
   for (const id of ["mizchi", "pulp-playlog"]) {
-    const style = JSON.parse(fs.readFileSync(path.resolve("generator/styles", id, "style.json"), "utf8"));
+    const dir = path.resolve("generator/styles", id);
+    const style = JSON.parse(fs.readFileSync(path.join(dir, "style.json"), "utf8"));
+
     const md = renderPrompt(style);
     assert.match(md, /# Style Prompt:/);
     assert.match(md, /```markdown/);
@@ -52,5 +54,28 @@ test("reference styles (mizchi, pulp-playlog) render valid prompts and preset mo
     const mod = renderPresetModule(style);
     assert.match(mod, /export const rules = \{/);
     assert.match(mod, /export const rulesConfig = \{/);
+
+    const judge = renderJevJudge(style);
+    assert.equal(judge.style_id, id);
+    assert.ok(Array.isArray(judge.questions) && judge.questions.length >= 3);
+    for (const q of judge.questions) {
+      assert.ok(q.type === "score" || q.type === "noul", `invalid question type: ${q.type}`);
+    }
+    assert.ok(judge.decision_output_schema?.properties?.scores);
+    assert.ok(judge.decision_output_schema?.properties?.flags);
+    assert.ok(judge.decision_output_schema?.properties?.locations);
+
+    const skill = renderSkill(style);
+    assert.match(skill, /^---\nname: style-/);
+    assert.match(skill, /description: "/);
+    assert.ok(skill.includes(`\n# ${style.title}\n`), "SKILL.md heading should match style.title once");
+    assert.ok(skill.includes("jev-judge.json"));
+    assert.ok(skill.includes(style.preset.exportPath));
+
+    const diskJudge = JSON.parse(fs.readFileSync(path.join(dir, "jev-judge.json"), "utf8"));
+    assert.deepEqual(diskJudge, judge);
+
+    const diskSkill = fs.readFileSync(path.join(dir, "SKILL.md"), "utf8");
+    assert.equal(diskSkill, skill);
   }
 });

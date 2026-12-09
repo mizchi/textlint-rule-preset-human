@@ -2,6 +2,10 @@
   "id": "mizchi",
   "title": "mizchi 技術ブログ文体",
   "lang": "ja",
+  "skill": {
+    "name": "style-mizchi",
+    "description": "Write or revise Japanese technical blog posts in mizchi's personal voice (two registers: polite-deadpan for broad posts, terse plain-form for deep technical notes; strong hook -> tl;dr -> details -> objective closing with counterarguments)."
+  },
   "summary": "構造（1文段落・重心偏り・主語省略）とレジスター使い分け（慇懃無礼な敬語 vs 簡潔な常体）を軸にした個人技術ブログ文体。口癖だけのモノマネを避け、書き出し→tl;dr→詳細→まとめ・客観視・想定反論の弧で組む。",
   "constraints": [
     "コード、ベンチマーク数値、バージョン、URL、事実関係は一切捏造・改変しないこと。",
@@ -51,6 +55,7 @@
   },
   "preset": {
     "output": "presets/ja-mizchi.js",
+    "exportPath": "@mizchi/textlint-rule-preset-human/ja-mizchi",
     "rules": [
       "slop-template-closing",
       "slop-generalization",
@@ -64,5 +69,36 @@
       "slop-flat-log"
     ]
   },
+  "jevQuestions": [
+    {
+      "id": "genericness",
+      "type": "score",
+      "scale": [0, 4],
+      "direction": "higher_is_worse",
+      "advisory_threshold": 3,
+      "role": "broad",
+      "prompt": "同じ題材についての一般的な解説記事とどの程度入れ替え可能か？ 0=書き手固有の制約・実測・判断が中心 / 4=誰が書いても同じ一般論"
+    },
+    {
+      "id": "register_voice_fit",
+      "type": "score",
+      "scale": [0, 4],
+      "direction": "higher_is_better",
+      "advisory_threshold": 2,
+      "prompt": "対象読者に応じたレジスター（広め記事なら慇懃無礼な敬語、深掘りメモなら簡潔な常体）が自然に通っており、無味無臭な優等生敬語やわざとらしいモノマネになっていないか？"
+    },
+    {
+      "id": "opening_tldr_arc",
+      "type": "noul",
+      "direction": "true_is_better",
+      "prompt": "書き出しで自分の色を出し、直後の tl;dr 等で要点を渡してから詳細へ入る構造になっているか？"
+    },
+    {
+      "id": "closing_counterargument",
+      "type": "noul",
+      "direction": "true_is_better",
+      "prompt": "末尾が単なる定型まとめではなく、自分の感想・客観視・想定反論への回答を含んでいるか？"
+    }
+  ],
   "promptTemplate": "以下のメモ・実装記録を mizchi の技術ブログ文体で書いてください。\n- レジスターは記事の目的に合わせて選ぶ：広く読ませたい記事は「慇懃無礼な敬語（丁寧なです・ます×本音や毒）」、技術的に深く簡潔に書く記事は「常体」。\n- 構成は「① 強めに自分の色を出した書き出し → ② 次の段落で tl;dr に要点集約 → ③ 詳細 → ④ 最後にまとめつつ感想・客観視・想定反論への回答」とする。\n- 1 文書いたら空行を入れる（2 文つなげるのは直結する理由・帰結のみ。3 文以上の段落は作らない）。ただし短文に刻まず、条件・留保を「〜なのだが」「〜ので」「とはいえ」で 1 文に束ねる。\n- 一般論の比較ではなく、「手元の状況でなぜこれを選び、何を捨てたか」を具体的なツール名・コード・実測値つきで書く。\n- 太字強調、煽り疑問、中身のないまとめ締め、メモに無い事実の創作は禁止。\n\n### 元メモ / 下書き\n{INPUT}"
 }

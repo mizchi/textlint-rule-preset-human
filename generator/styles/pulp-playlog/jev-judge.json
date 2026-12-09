@@ -1,0 +1,122 @@
+{
+  "$schema_note": "Auto-generated Layer 2 judgment rubric (Jev noul/score + gemini-decision compatible). Pack all questions into one request; do not average across signals; require quote locations.",
+  "style_id": "pulp-playlog",
+  "lang": "ja",
+  "preset": "presets/ja-playlog-pulp.js",
+  "sample_counts": null,
+  "questions": [
+    {
+      "id": "event_without_decision",
+      "type": "score",
+      "scale": [
+        0,
+        4
+      ],
+      "direction": "higher_is_worse",
+      "advisory_threshold": 3,
+      "prompt": "出来事や操作結果の列挙に対して、その直前の見積もり・慢心・迷いが書かれているか？ 0=判断と誤算が中心 / 4=結果ログの再生のみ"
+    },
+    {
+      "id": "reader_translation_gap",
+      "type": "score",
+      "scale": [
+        0,
+        4
+      ],
+      "direction": "higher_is_worse",
+      "advisory_threshold": 3,
+      "prompt": "初見読者にとって、固有名・数値・ログの重み（どれくらいヤバいか）が比喩や状況説明で翻訳されているか？ 0=初見でも緊迫感が伝わる / 4=用語の垂れ流し"
+    },
+    {
+      "id": "hubris_self_deprecation_balance",
+      "type": "noul",
+      "direction": "true_is_better",
+      "prompt": "過度な自信の表明と、そのバランスを取る自虐の振り子が機能しており、強気一辺倒のクドさや暗い自虐に偏っていないか？"
+    },
+    {
+      "id": "formulaic_moral_ending",
+      "type": "noul",
+      "direction": "true_is_worse",
+      "prompt": "最終段落が『今回足りなかったのは〇〇だった』のような優等生的な反省・格言回収オチになっていないか？"
+    },
+    {
+      "id": "reader_engagement_overall",
+      "type": "score",
+      "scale": [
+        0,
+        4
+      ],
+      "direction": "higher_is_better",
+      "advisory_threshold": 2,
+      "role": "broad",
+      "prompt": "体験記・プレイ日記として読み手がニヤニヤしながら最後まで読みたくなるか？ 0=作業ログ / 4=他人に勧めたい"
+    }
+  ],
+  "decision_output_schema": {
+    "type": "object",
+    "required": [
+      "scores",
+      "flags",
+      "locations",
+      "verdict"
+    ],
+    "properties": {
+      "scores": {
+        "type": "object",
+        "properties": {
+          "event_without_decision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "reader_translation_gap": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "reader_engagement_overall": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          }
+        }
+      },
+      "flags": {
+        "type": "object",
+        "properties": {
+          "hubris_self_deprecation_balance": {
+            "type": "boolean"
+          },
+          "formulaic_moral_ending": {
+            "type": "boolean"
+          }
+        }
+      },
+      "locations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "question_id": {
+              "type": "string"
+            },
+            "quote": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "verdict": {
+        "type": "string",
+        "enum": [
+          "pass",
+          "revise_style",
+          "rewrite_with_focus"
+        ]
+      }
+    }
+  }
+}

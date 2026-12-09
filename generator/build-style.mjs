@@ -1,4 +1,8 @@
-// Generate a reusable style prompt (PROMPT.md) and textlint preset from a style definition directory.
+// Generate all 3 layers from a single style.json (+ optional profile.json):
+//   Layer 1: textlint preset module (presets/ja-<id>.js)
+//   Layer 2: Jev / gemini-decision typed judgment schema (jev-judge.json)
+//   Layer 3: Agent Skill (SKILL.md) + standalone prompt (PROMPT.md)
+//
 // usage: node generator/build-style.mjs generator/styles/<name> [--write-preset]
 import fs from "node:fs";
 import path from "node:path";
@@ -61,6 +65,69 @@ export function renderPrompt(style, profile = null) {
   return lines.join("\n");
 }
 
+export function renderJevJudge(style, profile = null) {
+  const questions = style.jevQuestions || [];
+  const scoreProps = {};
+  const flagProps = {};
+  for (const q of questions) {
+    if (q.type === "score") {
+      scoreProps[q.id] = { type: "integer", minimum: q.scale?.[0] ?? 0, maximum: q.scale?.[1] ?? 4 };
+    } else if (q.type === "noul") {
+      flagProps[q.id] = { type: "boolean" };
+    }
+  }
+  return {
+    $schema_note:
+      "Auto-generated Layer 2 judgment rubric (Jev noul/score + gemini-decision compatible). Pack all questions into one request; do not average across signals; require quote locations.",
+    style_id: style.id,
+    lang: style.lang || "ja",
+    preset: style.preset?.output || null,
+    sample_counts: profile?.counts || null,
+    questions,
+    decision_output_schema: {
+      type: "object",
+      required: ["scores", "flags", "locations", "verdict"],
+      properties: {
+        scores: { type: "object", properties: scoreProps },
+        flags: { type: "object", properties: flagProps },
+        locations: {
+          type: "array",
+          items: {
+            type: "object",
+            properties: {
+              question_id: { type: "string" },
+              quote: { type: "string" },
+              reason: { type: "string" },
+            },
+          },
+        },
+        verdict: { type: "string", enum: ["pass", "revise_style", "rewrite_with_focus"] },
+      },
+    },
+  };
+}
+
+export function renderSkill(style, profile = null) {
+  const skillName = style.skill?.name || `style-${style.id}`;
+  const description = style.skill?.description || style.summary;
+  const presetExport = style.preset?.exportPath || `@mizchi/textlint-rule-preset-human/${style.lang || "ja"}-${style.id}`;
+  const body = renderPrompt(style, profile).replace(/^# Style Prompt: /, "# ");
+  return [
+    "---",
+    `name: ${skillName}`,
+    `description: ${JSON.stringify(description)}`,
+    "---",
+    "",
+    body.trim(),
+    "",
+    "## Verification Pipeline (Layer 1 + Layer 2)",
+    "",
+    `- **Layer 1 (deterministic textlint)**: run preset \`${presetExport}\` to catch surface slop and structural drift. Never optimize purely for numeric targets (laundering).`,
+    `- **Layer 2 (probabilistic judgment)**: evaluate drafts with \`jev-judge.json\` in this directory (compatible with Jev \`noul\`/\`score\` and \`gemini-decision\`), asking for line/quote locations rather than a collapsed single score.`,
+    "",
+  ].join("\n");
+}
+
 export function renderPresetModule(style) {
   const lang = style.lang || "ja";
   const rules = style.preset?.rules || [];
@@ -107,16 +174,21 @@ export function buildStyle(styleDir, { writePreset = false, rootDir = process.cw
   const profilePath = path.join(absDir, "profile.json");
   const profile = fs.existsSync(profilePath) ? JSON.parse(fs.readFileSync(profilePath, "utf8")) : null;
 
-  const promptMd = renderPrompt(style, profile);
   const promptOut = path.join(absDir, "PROMPT.md");
-  fs.writeFileSync(promptOut, promptMd);
+  fs.writeFileSync(promptOut, renderPrompt(style, profile));
+
+  const jevOut = path.join(absDir, "jev-judge.json");
+  fs.writeFileSync(jevOut, JSON.stringify(renderJevJudge(style, profile), null, 2) + "\n");
+
+  const skillOut = path.join(absDir, "SKILL.md");
+  fs.writeFileSync(skillOut, renderSkill(style, profile));
 
   let presetOut = null;
   if (writePreset && style.preset?.output) {
     presetOut = path.resolve(rootDir, style.preset.output);
     fs.writeFileSync(presetOut, renderPresetModule(style));
   }
-  return { style, promptOut, presetOut };
+  return { style, promptOut, jevOut, skillOut, presetOut };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
@@ -126,6 +198,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.error("Usage: node generator/build-style.mjs generator/styles/<name> [--write-preset]");
     process.exit(1);
   }
-  const { promptOut, presetOut } = buildStyle(styleDir, { writePreset });
-  console.log(`Generated ${path.relative(process.cwd(), promptOut)}${presetOut ? ` and ${path.relative(process.cwd(), presetOut)}` : ""}`);
+  const { promptOut, jevOut, skillOut, presetOut } = buildStyle(styleDir, { writePreset });
+  const outs = [promptOut, jevOut, skillOut, presetOut].filter(Boolean).map((p) => path.relative(process.cwd(), p));
+  console.log(`Generated: ${outs.join(", ")}`);
 }

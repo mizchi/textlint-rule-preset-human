@@ -1,0 +1,106 @@
+{
+  "$schema_note": "Auto-generated Layer 2 judgment rubric (Jev noul/score + gemini-decision compatible). Pack all questions into one request; do not average across signals; require quote locations.",
+  "style_id": "mizchi",
+  "lang": "ja",
+  "preset": "presets/ja-mizchi.js",
+  "sample_counts": null,
+  "questions": [
+    {
+      "id": "genericness",
+      "type": "score",
+      "scale": [
+        0,
+        4
+      ],
+      "direction": "higher_is_worse",
+      "advisory_threshold": 3,
+      "role": "broad",
+      "prompt": "同じ題材についての一般的な解説記事とどの程度入れ替え可能か？ 0=書き手固有の制約・実測・判断が中心 / 4=誰が書いても同じ一般論"
+    },
+    {
+      "id": "register_voice_fit",
+      "type": "score",
+      "scale": [
+        0,
+        4
+      ],
+      "direction": "higher_is_better",
+      "advisory_threshold": 2,
+      "prompt": "対象読者に応じたレジスター（広め記事なら慇懃無礼な敬語、深掘りメモなら簡潔な常体）が自然に通っており、無味無臭な優等生敬語やわざとらしいモノマネになっていないか？"
+    },
+    {
+      "id": "opening_tldr_arc",
+      "type": "noul",
+      "direction": "true_is_better",
+      "prompt": "書き出しで自分の色を出し、直後の tl;dr 等で要点を渡してから詳細へ入る構造になっているか？"
+    },
+    {
+      "id": "closing_counterargument",
+      "type": "noul",
+      "direction": "true_is_better",
+      "prompt": "末尾が単なる定型まとめではなく、自分の感想・客観視・想定反論への回答を含んでいるか？"
+    }
+  ],
+  "decision_output_schema": {
+    "type": "object",
+    "required": [
+      "scores",
+      "flags",
+      "locations",
+      "verdict"
+    ],
+    "properties": {
+      "scores": {
+        "type": "object",
+        "properties": {
+          "genericness": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "register_voice_fit": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          }
+        }
+      },
+      "flags": {
+        "type": "object",
+        "properties": {
+          "opening_tldr_arc": {
+            "type": "boolean"
+          },
+          "closing_counterargument": {
+            "type": "boolean"
+          }
+        }
+      },
+      "locations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "question_id": {
+              "type": "string"
+            },
+            "quote": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "verdict": {
+        "type": "string",
+        "enum": [
+          "pass",
+          "revise_style",
+          "rewrite_with_focus"
+        ]
+      }
+    }
+  }
+}
