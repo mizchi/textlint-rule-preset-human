@@ -34,6 +34,28 @@ node scripts/fp-audit.mjs results/ja-slop.json
 
 詳細は [corpus/README.md](corpus/README.md) を参照してください。
 
+## Style Generator (`generator/`)
+
+新しいモデルや自分の好みの文体に合わせて、**「良いサンプル (`good`)」と「避けたいサンプル (`bad`)」からプロファイル・プロンプト・preset を再生成する**モジュールを同梱しています。
+
+リファレンスサンプルとして以下をコミット済みです：
+- `generator/styles/mizchi/` — 個人技術ブログ文体（慇懃無礼な敬語 / 常体の 2 モード、書き出し→`tl;dr`→詳細→まとめ・客観視・想定反論）
+- `generator/styles/pulp-playlog/` — 体験記・プレイ日記向け（パルプ誇張 × 過度な自信と自虐の振り子）
+
+```sh
+# 1. 手元の良いサンプル・悪いサンプルから FP/TP と推奨ルールを計測
+node generator/profile.mjs \
+  --good corpus/ja/human-reference \
+  --bad corpus/ja/slop-samples \
+  --out generator/styles/my-style/profile.json
+
+# 2. style.json (+ profile.json) から PROMPT.md と preset JS を生成
+node generator/build-style.mjs generator/styles/my-style --write-preset
+
+# 同梱リファレンススタイルの一括再生成
+pnpm run gen:styles
+```
+
 ## Test
 
 ```sh

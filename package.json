@@ -15,16 +15,19 @@
     "./en-diagnostics": "./presets/en-diagnostics.js"
   },
   "files": [
+    "generator/",
     "lib/",
     "presets/",
     "rules/",
     "README.md"
   ],
   "scripts": {
-    "test": "node --test test/ja.test.mjs test/en.test.mjs test/presets.test.mjs",
+    "test": "node --test test/ja.test.mjs test/en.test.mjs test/presets.test.mjs test/generator.test.mjs",
     "test:ja": "node --test test/ja.test.mjs",
     "test:en": "node --test test/en.test.mjs",
-    "test:presets": "node --test test/presets.test.mjs"
+    "test:presets": "node --test test/presets.test.mjs",
+    "test:generator": "node --test test/generator.test.mjs",
+    "gen:styles": "node generator/build-style.mjs generator/styles/mizchi --write-preset && node generator/build-style.mjs generator/styles/pulp-playlog --write-preset"
   },
   "dependencies": {
     "kuromojin": "^3.1.0",
