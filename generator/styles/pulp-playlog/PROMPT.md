@@ -2,7 +2,7 @@
 
 > Generated from `style.json` (id: `pulp-playlog`, lang: `ja`). Regenerate whenever you update reference samples or switch target models.
 
-事実ログが平坦で自己完結になりがちなプレイ日記・実験記録に対し、あえて文体を捻じ曲げて推進力と愛嬌を与えるスタイル。過度な自信の表明と等身大以下の自虐を振り子のように往復させる。
+事実ログが平坦で自己完結になりがちなプレイ日記・実験記録に対し、あえて文体を捻じ曲げて推進力と愛嬌を与えるスタイル。過度な自信の表明と等身大以下の自虐を振り子のように往復させる。実例: https://dcss-playlog.mizchi.workers.dev/
 
 ## 絶対制約
 

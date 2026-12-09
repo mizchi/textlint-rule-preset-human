@@ -40,7 +40,7 @@ node scripts/fp-audit.mjs results/ja-slop.json
 
 リファレンスサンプルとして以下をコミット済みです：
 - `generator/styles/mizchi/` — 個人技術ブログ文体（慇懃無礼な敬語 / 常体の 2 モード、書き出し→`tl;dr`→詳細→まとめ・客観視・想定反論）
-- `generator/styles/pulp-playlog/` — 体験記・プレイ日記向け（パルプ誇張 × 過度な自信と自虐の振り子）
+- `generator/styles/pulp-playlog/` — 体験記・プレイ日記向け（パルプ誇張 × 過度な自信と自虐の振り子。実例: https://dcss-playlog.mizchi.workers.dev/）
 
 ```sh
 # 1. 手元の良いサンプル・悪いサンプルから FP/TP と推奨ルールを計測
