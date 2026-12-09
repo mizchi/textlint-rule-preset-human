@@ -1,8 +1,25 @@
 {
   "name": "@mizchi/textlint-rule-preset-human",
   "version": "0.1.0",
-  "description": "textlint rule presets for detecting prose slop, uniform structure, and flat event logs in Japanese and English technical writing.",
+  "description": "textlint rule presets and 3-layer style generator for catching prose slop, uniform structure, and flat event logs in Japanese and English technical writing.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mizchi/textlint-rule-preset-human.git"
+  },
+  "homepage": "https://github.com/mizchi/textlint-rule-preset-human#readme",
+  "bugs": {
+    "url": "https://github.com/mizchi/textlint-rule-preset-human/issues"
+  },
+  "keywords": [
+    "textlint",
+    "textlint-rule-preset",
+    "japanese",
+    "english",
+    "prose",
+    "style",
+    "writing"
+  ],
   "type": "module",
   "main": "./presets/ja-cleanup.js",
   "exports": {
@@ -19,7 +36,9 @@
     "lib/",
     "presets/",
     "rules/",
-    "README.md"
+    "LICENSE",
+    "README.md",
+    "README.ja.md"
   ],
   "scripts": {
     "test": "node --test test/ja.test.mjs test/en.test.mjs test/presets.test.mjs test/generator.test.mjs",
@@ -27,6 +46,10 @@
     "test:en": "node --test test/en.test.mjs",
     "test:presets": "node --test test/presets.test.mjs",
     "test:generator": "node --test test/generator.test.mjs",
+    "check": "pnpm test",
+    "secrets": "secretlint \"**/*\"",
+    "hooks": "git config --local core.hooksPath .githooks",
+    "changelog": "git-cliff --tag \"v$npm_package_version\" -o CHANGELOG.md",
     "gen:styles": "node generator/build-style.mjs generator/styles/mizchi --write-preset && node generator/build-style.mjs generator/styles/pulp-playlog --write-preset"
   },
   "dependencies": {
@@ -38,8 +61,18 @@
     "textlint": ">=14.0.0"
   },
   "devDependencies": {
+    "git-cliff": "^2.14.2",
+    "lint-staged": "^16.0.0",
     "secretlint": "^14.1.0",
     "textlint": "^16.1.4",
     "textlint-rule-no-mix-dearu-desumasu": "^6.0.4"
-  }
+  },
+  "lint-staged": {
+    "*": "secretlint"
+  },
+  "engines": {
+    "node": "^24.0.0 || >=26.0.0",
+    "pnpm": ">=12"
+  },
+  "packageManager": "pnpm@12.25.1"
 }
